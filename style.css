@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3e8ff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* --- Calculator Card --- */
+.calc {
+  background: #f9f0ff;
+  border-radius: 28px;
+  padding: 24px;
+  width: 300px;
+  border: 1.5px solid #e8d5f7;
+  animation: popIn 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* --- Display --- */
+.display {
+  background: #fff0fb;
+  border-radius: 18px;
+  padding: 16px 20px 12px;
+  margin-bottom: 18px;
+  border: 1.5px solid #f0c8ee;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expr {
+  font-size: 13px;
+  color: #c48ad8;
+  min-height: 18px;
+}
+
+.val {
+  font-size: 32px;
+  font-weight: 700;
+  color: #7c3fa8;
+  word-break: break-all;
+  transition: all 0.15s;
+}
+
+.val.pop {
+  animation: numPop 0.18s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes numPop {
+  0%   { transform: scale(1);    }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1);    }
+}
+
+/* --- Button Grid --- */
+.btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  height: 60px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(.34, 1.56, .64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:active {
+  transform: scale(0.91);
+}
+
+.btn-num {
+  background: #fff;
+  color: #6b3fa0;
+  border: 1.5px solid #e8d5f7;
+}
+
+.btn-num:hover {
+  background: #f5eaff;
+  transform: scale(1.06);
+}
+
+.btn-op {
+  background: #e8d0f8;
+  color: #6b3fa0;
+  border: 1.5px solid #d4b0f0;
+}
+
+.btn-op:hover {
+  background: #dbbff4;
+  transform: scale(1.06);
+}
+
+.btn-eq {
+  background: #c97de8;
+  color: #fff;
+  border: none;
+  grid-column: span 2;
+  font-size: 22px;
+}
+
+.btn-eq:hover {
+  background: #b560d4;
+  transform: scale(1.04);
+}
+
+.btn-clear {
+  background: #ffd6ec;
+  color: #c2417a;
+  border: 1.5px solid #f5b8d8;
+}
+
+.btn-clear:hover {
+  background: #ffbfe0;
+  transform: scale(1.06);
+}
+
+.btn-del {
+  background: #ffe5d0;
+  color: #c46b2a;
+  border: 1.5px solid #f5ccb0;
+}
+
+.btn-del:hover {
+  background: #ffd8b8;
+  transform: scale(1.06);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* --- Ripple Effect --- */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple 0.45s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* --- Footer --- */
+.deco {
+  text-align: center;
+  font-size: 13px;
+  color: #c48ad8;
+  margin-top: 16px;
+  letter-spacing: 0.5px;
+}
